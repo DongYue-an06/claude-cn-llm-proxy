@@ -27,7 +27,7 @@
 - 插件页/发现页中的标题、描述、详情与图标渲染尚未做截图级验证；文件存在且 Node 检查通过，`plugin_manager` 安装结果无 warnings。
 - 本机直接把 GitHub Release HTTPS URL 填为 DSH 安装目标会因 TLS 证书链校验失败；远端 URL/Git 安装与插件页 UI 渲染未验证。下载后的 Release `.tgz` 以本地路径安装已复核。
 - npm 发布尚未完成：本机 `npm ping` 可达 registry，但 `https://www.npmjs.com/login` 在本网络返回 HTTP 403，浏览器注册/登录页面显示“访问暂时受限”；这发生在 npm 网站侧，不是仓库或 DSH 配置问题。已先提供 GitHub Release 的预构建 `.tgz` 作为手动安装包；从 npm registry 安装、在干净 DSH 进程中验证以及插件市场一键安装需在 npm 恢复访问并发布后继续。
-- `awesome-dsh-plugin` 收录：其规则要求仓库声明 `dsh.bundle`、可安装、真实可用、仓库创建满 1 天并添加 `dsh-plugin` topic，然后向 `data/plugins/` 提交 PR。仓库创建于 `2026-12-31T16:10:44Z`，最早满足 1 天条件为 `2027-01-01T16:10:44Z`（Asia/Shanghai 为 2027-01-02 00:10:44）；`dsh-plugin` topic 与条目文件已准备，但当前尚未提交 PR，因此不会出现在 dshmarket / awesome 索引的搜索结果中。上架进展以仓库 PR 与 README 为准。
+- `awesome-dsh-plugin` 收录：其规则要求仓库声明 `dsh.bundle`、可安装、真实可用、仓库创建满 1 天并添加 `dsh-plugin` topic，然后向 `data/plugins/` 提交 PR。仓库创建于 `2026-12-31T16:10:44Z`，最早满足 1 天条件为 `2027-01-01T16:10:44Z`（Asia/Shanghai 为 2027-01-02 00:10:44）；`dsh-plugin` topic 已添加，已 fork 上游并准备了仅新增条目 YAML 的分支 `DongYue-an06/awesome-dsh-plugin:add/dongyue-an06-claude-cn-llm-proxy`（commit `7e23f681`）。受仓库年龄限制，当前尚未向上游提交 PR，因此不会出现在 dshmarket / awesome 索引的搜索结果中；上架进展以仓库 PR 与 README 为准。
 
 ---
 
