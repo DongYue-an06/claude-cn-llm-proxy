@@ -1,0 +1,38 @@
+# Secrets and local-only material
+providers.env
+*.env
+*.env.*
+export-config.json
+export-config.redacted.json
+desktop-config-summary.json
+api_bases.json
+*.bak-*
+*.sealed
+*.private.*
+
+# Local runtime / generated
+.venv/
+logs/
+__pycache__/
+*.py[cod]
+*.log
+gateway.pid
+gateway.logs
+install-litellm.log
+verification/
+backups/
+run/
+*.tmp
+*.msix
+*.zip
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+
+# Local test caches
+.pytest_cache/
+.coverage

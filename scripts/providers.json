@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 4000,
+    "litellm_version": "1.116.0",
+    "python_version": "3.12",
+    "startup_timeout_seconds": 90
+  },
+  "providers": {
+    "deepseek": {
+      "display_name": "DeepSeek",
+      "trigger_aliases": ["deepseek", "deep seek", "深度求索"],
+      "env_key": "DEEPSEEK_API_KEY",
+      "secret_label": "DeepSeek API Key",
+      "api_base": "https://api.deepseek.com/anthropic",
+      "gateway_provider": "deepseek",
+      "auth_scheme": "bearer",
+      "api_base_env_override": "CLAUDE_CN_DEEPSEEK_API_BASE",
+      "notes": "DeepSeek official Anthropic-compatible endpoint. claude-sonnet* maps to deepseek-flash and claude-opus* maps to deepseek-v4-pro. Flash accepts images; Pro is text-only and replaces images with [Unsupported Image]. Both have 1M context and 384K max output. Anthropic output_config only supports effort; output_config.format is ignored. Automatic disk cache is best-effort and cache_creation_input_tokens is always 0.",
+      "models": [
+        {
+          "alias": "claude-sonnet-5-6",
+          "label": "DeepSeek Flash",
+          "upstream_model": "deepseek-flash",
+          "gateway_model": "deepseek/claude-sonnet-5-6",
+          "gateway_model_1m": "deepseek/claude-sonnet-5-6[1m]",
+          "supports1m": true,
+          "prefer1m": true,
+          "maxEffort": "max",
+          "behavesAs": null,
+          "anthropicFamilyTier": "sonnet",
+          "autoCompactWindow": 1000000,
+          "model_info": null,
+          "pricing": {
+            "inputPerMtok": 0.15,
+            "outputPerMtok": 0.6,
+            "cacheReadPerMtok": 0.003,
+            "cacheWritePerMtok": 0.15,
+            "cacheWrite1h": 0.15
+          },
+          "notes": "Official Claude alias route; Claude Desktop sends claude-sonnet-5-6[1m]. DeepSeek Flash supports text and images."
+        },
+        {
+          "alias": "claude-opus-5-6",
+          "label": "DeepSeek Pro",
+          "upstream_model": "deepseek-v4-pro",
+          "gateway_model": "deepseek/claude-opus-5-6",
+          "gateway_model_1m": "deepseek/claude-opus-5-6[1m]",
+          "supports1m": true,
+          "prefer1m": true,
+          "maxEffort": "max",
+          "behavesAs": null,
+          "anthropicFamilyTier": "opus",
+          "autoCompactWindow": 1000000,
+          "model_info": null,
+          "pricing": {
+            "inputPerMtok": 0.66,
+            "outputPerMtok": 1.98,
+            "cacheReadPerMtok": 0.022,
+            "cacheWritePerMtok": 0.66,
+            "cacheWrite1h": 0.66
+          },
+          "notes": "Official Claude alias route; Claude Desktop sends claude-opus-5-6[1m]. DeepSeek Pro is text-only; images become [Unsupported Image]."
+        }
+      ]
+    },
+    "kimi": {
+      "display_name": "Kimi",
+      "trigger_aliases": ["kimi", "moonshot", "月之暗面"],
+      "env_key": "KIMI_API_KEY",
+      "secret_label": "Kimi API Key",
+      "api_base": "https://api.moonshot.cn/anthropic",
+      "gateway_provider": "anthropic",
+      "auth_scheme": "bearer",
+      "api_base_env_override": "CLAUDE_CN_KIMI_API_BASE",
+      "notes": "Moonshot Anthropic-compatible endpoint. Kimi K3.1 Pro and K3.2 Flash both have 1M context. Official Messages supports image blocks only (no video/document blocks) and has no server-side web_search; Claude Desktop's host WebSearch/WebFetch still works. Use the anthropic/ LiteLLM provider with model_info so adaptive thinking and effort are preserved.",
+      "models": [
+        {
+          "alias": "claude-k1",
+          "label": "Kimi K3.1 Pro",
+          "upstream_model": "kimi-k3.1-pro",
+          "gateway_model": "anthropic/kimi-k3.1-pro",
+          "gateway_model_1m": "anthropic/kimi-k3.1-pro",
+          "supports1m": true,
+          "prefer1m": true,
+          "maxEffort": "max",
+          "behavesAs": "claude-opus-5-6",
+          "anthropicFamilyTier": null,
+          "autoCompactWindow": 1000000,
+          "model_info": {
+            "supports_adaptive_thinking": true,
+            "supports_reasoning": true,
+            "supports_output_config": true
+          },
+          "pricing": {
+            "inputPerMtok": 2.0,
+            "outputPerMtok": 10.0,
+            "cacheReadPerMtok": 0.2,
+            "cacheWritePerMtok": 2.0,
+            "cacheWrite1h": 4.0
+          },
+          "notes": "Kimi K3.1 Pro official effort tiers are low/high/max; the desktop picker exposes five levels."
+        },
+        {
+          "alias": "claude-k2",
+          "label": "Kimi K3.2 Flash",
+          "upstream_model": "kimi-k3.2-flash",
+          "gateway_model": "anthropic/kimi-k3.2-flash",
+          "gateway_model_1m": "anthropic/kimi-k3.2-flash",
+          "supports1m": true,
+          "prefer1m": true,
+          "maxEffort": "max",
+          "behavesAs": "claude-sonnet-5-6",
+          "anthropicFamilyTier": null,
+          "autoCompactWindow": 1000000,
+          "model_info": {
+            "supports_adaptive_thinking": true,
+            "supports_reasoning": true,
+            "supports_output_config": true
+          },
+          "pricing": {
+            "inputPerMtok": 0.3,
+            "outputPerMtok": 1.2,
+            "cacheReadPerMtok": 0.006,
+            "cacheWritePerMtok": 0.3,
+            "cacheWrite1h": 0.6
+          },
+          "notes": "Kimi K3.2 Flash has native five-level effort support."
+        }
+      ]
+    },
+    "qwen": {
+      "display_name": "Qwen",
+      "trigger_aliases": ["qwen", "千问", "通义千问", "通义", "qianwen"],
+      "env_key": "QWEN_API_KEY",
+      "secret_label": "Qwen API Key",
+      "api_base": "https://cn-beijing.maas.qianwenaiapi.com/apps/anthropic",
+      "gateway_provider": "anthropic",
+      "auth_scheme": "bearer",
+      "api_base_env_override": "CLAUDE_CN_QWEN_API_BASE",
+      "notes": "Qwen (QianwenAI) Beijing pay-as-you-go Anthropic-compatible endpoint. Token Plan uses a different endpoint and sk-sp- key; this skill defaults to pay-as-you-go. Use the generic anthropic/ provider plus the qwen_compat_hook.py callback: Qwen server-side web_search requires the system marker 'x-anthropic-billing-header: cc_entrypoint=cli;', and LiteLLM's dashscope provider strips it. The Qwen endpoint does not implement /v1/models; the local gateway supplies the model list. If your Qwen endpoint differs, override it with api_bases.json or CLAUDE_CN_QWEN_API_BASE.",
+      "models": [
+        {
+          "alias": "claude-q1",
+          "label": "Qwen4-Max",
+          "upstream_model": "qwen4-max",
+          "gateway_model": "anthropic/qwen4-max",
+          "gateway_model_1m": "anthropic/qwen4-max",
+          "supports1m": true,
+          "prefer1m": true,
+          "maxEffort": "max",
+          "behavesAs": "claude-opus-5-6",
+          "anthropicFamilyTier": null,
+          "autoCompactWindow": 983616,
+          "model_info": {
+            "supports_adaptive_thinking": true,
+            "supports_reasoning": true,
+            "supports_output_config": true
+          },
+          "pricing": {
+            "inputPerMtok": 1.408451,
+            "outputPerMtok": 4.225352,
+            "cacheReadPerMtok": 0.070423,
+            "cacheWritePerMtok": 1.760563,
+            "cacheWrite1h": 2.816901
+          },
+          "notes": "Qwen4-Max has 1M context, but thinking-mode max input is 983,616, hence autoCompactWindow 983616. Pricing is the Beijing CNY list price converted at 7.1 for display only; actual billing is in CNY."
+        },
+        {
+          "alias": "claude-q2",
+          "label": "Qwen3.8-Flash",
+          "upstream_model": "qwen3.8-flash",
+          "gateway_model": "anthropic/qwen3.8-flash",
+          "gateway_model_1m": "anthropic/qwen3.8-flash",
+          "supports1m": true,
+          "prefer1m": true,
+          "maxEffort": "max",
+          "behavesAs": "claude-sonnet-5-6",
+          "anthropicFamilyTier": null,
+          "autoCompactWindow": 983616,
+          "model_info": {
+            "supports_adaptive_thinking": true,
+            "supports_reasoning": true,
+            "supports_output_config": true
+          },
+          "pricing": {
+            "inputPerMtok": 0.112676,
+            "outputPerMtok": 0.380282,
+            "cacheReadPerMtok": 0.014085,
+            "cacheWritePerMtok": 0.176056,
+            "cacheWrite1h": 0.176056
+          },
+          "notes": "Qwen3.8-Flash thinking-mode max input is 983,616. The 1-hour cache-write price is not separately published; the 5-minute price is used for estimates."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "skill_name": "claude-cn-llm-proxy",
+  "skill_version": "0.1.0",
+  "tested_at": "2026-12-31",
+  "tested_os": "Windows 11 x64",
+  "claude_desktop": {
+    "version": "20.3155.2.0",
+    "package_name": "Claude",
+    "package_full_name": "Claude_20.3155.2.0_x64__pzs8sxrjxfjjc",
+    "msix_url": "https://downloads.claude.ai/releases/win32/x64/20.3155.2/Claude-1847149e60d3b83cb48e04053a2fc80581d4eea5.msix",
+    "msix_sha256": "d41b74cd0b93b9f8919d581399c0afe092cf1f8c4299ca28ad8671b994b487d9",
+    "msix_bytes": 318336453,
+    "official_download_page": "https://claude.com/download",
+    "latest_msix_redirect": "https://claude.ai/api/desktop/win32/x64/msix/latest/redirect",
+    "notes": "Pinned known-good Claude Desktop for the tested Chinese localization patch. Auto mode uses this version. A newer installed version is never downgraded automatically."
+  },
+  "zh_patch": {
+    "repo": "javaht/claude-desktop-zh-cn",
+    "version": "1.4.39",
+    "archive_url": "https://github.com/javaht/claude-desktop-zh-cn/archive/refs/tags/1.4.39.zip",
+    "archive_sha256": "fcaa3a4bda5205914b76640b3d4bf5d340fd14e92dad1530ab6f66f7e6b15449",
+    "archive_root": "claude-desktop-zh-cn-1.4.39",
+    "installer_script": "scripts/install_windows.ps1",
+    "critical_file_sha256": {
+      "scripts/install_windows.ps1": "bca31b2764041d0183b003bf42f5af4b7dc3c7c5bf6a5bfb8aafd511fa3b2fa0",
+      "scripts/patch_claude_zh_cn.py": "30c71230c41435b04d5a2b2ce96b8b472650a86f89997c2e42e9bc05ba324898",
+      "resources/release.json": "aecec97565267e334afc3ed9fd2d76eac64a828500f40a2607268a80a8ec0443"
+    },
+    "notes": "Third-party Chinese localization patch. Not an official Anthropic language pack. The installer modifies app resources and invalidates Authenticode signing. Verify the archive and critical files before running; never redistribute the app binaries."
+  },
+  "litellm": {
+    "version": "1.116.0",
+    "python": "3.12"
+  }
+}
