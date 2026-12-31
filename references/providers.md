@@ -1,6 +1,6 @@
 # 厂商能力与 Claude Desktop 边界
 
-> 核实日期：2026-12-31（Asia/Shanghai）。能力以官方文档为准；官方能力与“Claude Desktop 实际能用到什么”要分开看。本 Skill v0.1 固定 DeepSeek、Kimi、Qwen 三家；GLM、MiniMax 等按第 8 节模板扩展。
+> 核实日期：2026-12-31（Asia/Shanghai）。能力以官方文档为准；官方能力与“Claude Desktop 实际能用到什么”要分开看。本 Skill v0.2 固定 DeepSeek、Kimi、Qwen 三家；GLM、MiniMax 等按第 8 节模板扩展。
 
 ## 1. 路由总表
 

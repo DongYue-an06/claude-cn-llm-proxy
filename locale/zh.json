@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "克劳德接入国模",
+    "description": "添加 claude-cn-llm-proxy 技能：在 Windows 上安装并汉化 Claude Desktop，再通过本地 LiteLLM 网关接入 DeepSeek、Kimi、Qwen。",
+    "detail": "docs/plugin-zh.md"
+  }
+}

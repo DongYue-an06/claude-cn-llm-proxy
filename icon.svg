@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Claude Desktop with Chinese LLMs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1730"/>
+      <stop offset="1" stop-color="#0E5A6B"/>
+    </linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDEBFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M66 78 C80 112 98 134 128 148" fill="none" stroke="#DCE9FA" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+  <path d="M128 72 C128 98 128 120 128 146" fill="none" stroke="#DCE9FA" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+  <path d="M190 78 C176 112 158 134 128 148" fill="none" stroke="#DCE9FA" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="64" cy="68" r="18" fill="#5FB3FF"/>
+  <circle cx="128" cy="60" r="18" fill="#B38CFF"/>
+  <circle cx="192" cy="68" r="18" fill="#FFC857"/>
+  <rect x="82" y="140" width="92" height="64" rx="20" fill="url(#hub)"/>
+  <path d="M103 163 H151 M141 152 L152 163 L141 174" fill="none" stroke="#0B1730" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 189 H105 M115 178 L104 189 L115 200" fill="none" stroke="#0B1730" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

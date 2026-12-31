@@ -2,6 +2,7 @@
 providers.env
 *.env
 *.env.*
+.npmrc
 export-config.json
 export-config.redacted.json
 desktop-config-summary.json
@@ -25,6 +26,7 @@ run/
 *.tmp
 *.msix
 *.zip
+*.tgz
 
 # OS/editor
 .DS_Store

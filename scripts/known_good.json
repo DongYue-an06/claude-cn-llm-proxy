@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "skill_name": "claude-cn-llm-proxy",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.0",
   "tested_at": "2026-12-31",
   "tested_os": "Windows 11 x64",
   "claude_desktop": {

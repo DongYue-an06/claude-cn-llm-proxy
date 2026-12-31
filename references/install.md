@@ -108,7 +108,7 @@ python "<skill>\scripts\preflight.py" --providers "<selected>" --json
 
 20.3155.x 的 Code 界面会在当前权限模式为 Auto 时隐藏底栏模式标签。**Auto 模式本身仍然可用**（`+ → 权限模式` 可以选择自动，`autoModeEnabled: true` 也会让 Claude 标签页支持自动）。
 
-曾经验证过一处本地前端修复：将 `ion-dist.asar` 中渲染条件 `f=u&&!d||(e.permissionModeShown??l?.mode)==="auto"` 改为 `f=u&&!d||!1`，并同步 `Claude.exe` 中内嵌的 ASAR 头哈希。这会进一步修改应用二进制并影响完整性校验；**本 Skill v0.1 不自动应用它**，只在 `references/troubleshooting.md` 说明可选的备份/检查思路。不要为了这个外观标签而误以为接入失败，也不要未经用户明确同意尝试二进制补丁。
+曾经验证过一处本地前端修复：将 `ion-dist.asar` 中渲染条件 `f=u&&!d||(e.permissionModeShown??l?.mode)==="auto"` 改为 `f=u&&!d||!1`，并同步 `Claude.exe` 中内嵌的 ASAR 头哈希。这会进一步修改应用二进制并影响完整性校验；**本 Skill v0.2 不自动应用它**，只在 `references/troubleshooting.md` 说明可选的备份/检查思路。不要为了这个外观标签而误以为接入失败，也不要未经用户明确同意尝试二进制补丁。
 
 ## 7. 卸载汉化 / 回退 Claude Desktop
 

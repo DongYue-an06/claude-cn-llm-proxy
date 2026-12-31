@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Claude Desktop with Chinese LLMs",
+    "description": "Adds the claude-cn-llm-proxy skill for installing and localizing Claude Desktop on Windows and connecting it to DeepSeek, Kimi, and Qwen through a local LiteLLM gateway.",
+    "detail": "docs/plugin-en.md"
+  }
+}

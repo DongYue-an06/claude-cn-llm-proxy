@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.0 - 2027-01-01
+
+### Added
+
+- **DSH Bundle 插件包**：新增 `package.json`、`cordis.patch.yml`、零运行时依赖的 ESM Host 插件 `index.js`、双语 `locale/`、原创 `icon.svg` 与两份插件说明文档。插件只读取随包 `SKILL.md`，并向 DSH 注册 `claude-cn-llm-proxy` Skill（`bundled`、rank 600、资源基准为安装包根目录）。
+- Bundle 自检（`tests/test_bundle.mjs`）：校验清单与 patch、Skill 与插件描述一致性、frontmatter 剥离、资源基准、双语展示元数据、图标结构，以及 `npm pack` 的内容白名单（不含 Python 缓存、本地密钥或运行产物）。
+- 发布流程支持：npm 包 `dsh-claude-cn-llm-proxy`、GitHub topic `dsh-plugin`、`awesome-dsh-plugin` 收录条目与双语插件介绍；npm 包采用显式文件清单，无安装脚本、无依赖。
+- `docs/plugin-en.md`、`docs/plugin-zh.md` 与 `docs/verification.md` 的 Bundle 验证记录。
+
+### Changed
+
+- `known_good.json` 的 Skill 版本与仓库版本升至 `0.2.0`；README 新增“作为 DSH 插件安装”路径，保留用户级 Skill 安装方式。
+- 同名 Skill 的优先级：用户级 `%USERPROFILE%\.dsh\skills\claude-cn-llm-proxy`（rank 400）优先于 Bundle 内置副本（rank 600）；两种方式二选一。
+- CI 增加 Node 22 与 Bundle/npm 打包检查。
+
+### Known limitations
+
+- 仅在 DSH `0.4.0-rc.2` 上验证；`engines.dsh` 声明为 `^0.4.0-rc.2`。
+- 本地目录安装与 tarball 安装已验证（`application: applied`、无 warnings）；在同一 DSH Host 进程从 `link:` 换成同名 tarball 时，HMR 仍显示旧 link 模块的资源路径，已用独立包名的等价 tarball 验证从 `node_modules` 加载；正式从 registry 安装后的 DSH 界面显示与干净进程加载待 npm 发布后复核。
+- 仓库刚创建，`awesome-dsh-plugin` 要求仓库创建满 1 天；上架状态与剩余步骤见 README 和 `docs/verification.md`。
+
 ## v0.1.0 - 2026-12-31
 
 首个 DSH 用户级版本。

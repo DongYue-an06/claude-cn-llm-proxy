@@ -1,0 +1,99 @@
+{
+  "name": "dsh-claude-cn-llm-proxy",
+  "version": "0.2.0",
+  "description": "DSH Bundle that adds the claude-cn-llm-proxy skill for installing and localizing Claude Desktop on Windows and connecting it to DeepSeek, Kimi, and Qwen through a local LiteLLM gateway.",
+  "license": "MIT",
+  "author": "DongYue-an06",
+  "homepage": "https://github.com/DongYue-an06/claude-cn-llm-proxy#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DongYue-an06/claude-cn-llm-proxy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DongYue-an06/claude-cn-llm-proxy/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "claude-desktop",
+    "deepseek",
+    "kimi",
+    "qwen",
+    "litellm",
+    "skill",
+    "windows"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/en.json",
+    "locale/zh.json",
+    "SKILL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE",
+    "docs/design.md",
+    "docs/plugin-en.md",
+    "docs/plugin-zh.md",
+    "docs/verification.md",
+    "examples/quickstart.md",
+    "references/gateway.md",
+    "references/install.md",
+    "references/portability.md",
+    "references/providers.md",
+    "references/troubleshooting.md",
+    "references/verification.md",
+    "assets/fixtures/README.md",
+    "scripts/build_report.py",
+    "scripts/common.py",
+    "scripts/configure_user_settings.py",
+    "scripts/generate_desktop_config.py",
+    "scripts/install_claude.ps1",
+    "scripts/install_gateway.ps1",
+    "scripts/install_zh_patch.ps1",
+    "scripts/known_good.json",
+    "scripts/preflight.py",
+    "scripts/probe_gateway.py",
+    "scripts/providers.json",
+    "scripts/rollback.ps1",
+    "scripts/setup_gateway.py",
+    "scripts/setup_secrets.ps1",
+    "scripts/state.py",
+    "scripts/verify_evidence.py",
+    "scripts/templates/qwen_compat_hook.py",
+    "scripts/templates/start-gateway.ps1.tmpl",
+    "scripts/templates/stop-gateway.ps1",
+    "tests/run_checks.ps1",
+    "tests/test_bundle.mjs",
+    "tests/test_core.py"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.2",
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/test_bundle.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
+}

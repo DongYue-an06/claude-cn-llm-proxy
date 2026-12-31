@@ -1,0 +1,4 @@
+# DSH bundle patch: register the bundled claude-cn-llm-proxy skill provider.
+- insert:
+    - id: claude-cn-llm-proxy-skill
+      name: dsh-claude-cn-llm-proxy

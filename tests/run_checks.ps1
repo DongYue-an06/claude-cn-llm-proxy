@@ -3,6 +3,7 @@ $repo = Split-Path -Parent $PSScriptRoot
 $failures = 0
 function Step([string]$Name, [scriptblock]$Body) {
     Write-Output ("== " + $Name + " ==")
+    $global:LASTEXITCODE = 0
     try {
         & $Body
         if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) {
@@ -26,6 +27,15 @@ if (-not $python) {
     Step 'Python unit tests' {
         Push-Location $repo
         try { & $python.Source -m unittest discover -s tests -p 'test_*.py' } finally { Pop-Location }
+    }
+}
+
+$node = Get-Command node -ErrorAction SilentlyContinue
+if (-not $node) {
+    Write-Output 'Node.js not found; skipping bundle packaging checks.'
+} else {
+    Step 'Node bundle tests' {
+        & $node.Source (Join-Path $repo 'tests\test_bundle.mjs')
     }
 }
 
@@ -54,7 +64,6 @@ Step 'Chinese patch installer dry run' {
     $claudePkg = Get-AppxPackage -Name 'Claude' -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $claudePkg) {
         Write-Output 'Claude Desktop is not installed on this machine; skipping the Chinese patch dry run.'
-        $global:LASTEXITCODE = 0
         return
     }
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo 'scripts\install_zh_patch.ps1') -DryRun | Out-Host

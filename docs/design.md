@@ -1,4 +1,4 @@
-# 设计说明（v0.1）
+# 设计说明（v0.2）
 
 ## 目标与原则
 
@@ -16,6 +16,7 @@
 ## 分层
 
 - **Skill 包装层**：`SKILL.md`、frontmatter、触发口令、阶段检查点。
+- **DSH Bundle 包装层（v0.2 新增）**：`package.json` 声明 `dsh.bundle.patch`；`cordis.patch.yml` 插入 `claude-cn-llm-proxy-skill` Host 行；`index.js` 是无运行时依赖的 ESM 插件，只在 `ctx.skills` 上注册一个 `bundled` 候选（rank 600），并把随包 `SKILL.md` 所在目录作为 Skill 的资源基准。Bundle 不复制或改写 Skill 知识；`package.json` 的 `files` 使用显式白名单，避免把 Python 缓存、本地密钥或运行产物带进 npm 包。
 - **厂商数据层**：`scripts/providers.json`、`scripts/known_good.json`；生成网关与桌面配置的单一数据源。
 - **操作脚本层**：Python 负责数据/配置/证据/报告；PowerShell 负责 Windows 安装、ACL、计划任务、UAC、可见终端交互。
 - **参考资料层**：`references/*.md` 记载官方事实、实测边界与故障处理。
@@ -54,6 +55,7 @@
 
 - Python 单元测试：不依赖真实 Key/网络，覆盖清单、钩子、配置生成、合并、备份/恢复、证据、报告、模拟探测器、预检不泄密。
 - PowerShell 检查：语法、dry-run、临时目录沙箱生成（不触碰真实网关/Claude 安装）。
+- Bundle 检查：Node 自检覆盖清单、patch、Skill Provider、资源基准、展示元数据与 `npm pack` 内容；PowerShell 检查调用 Node 测试。插件安装路径通过与 `plugin_manager` 的真实安装、卸载与加载验证（见 `docs/verification.md`）。
 - 手动/全新环境验收：v0.1 在开发机完成读取/验证路径，并实测了已有 3P 配置下的官方应用内导入 → 应用更改 → 重启 → 菜单与短消息验证；无既有 3P 配置生成的 fresh JSON 也通过了应用内导入校验。干净 VM 上的完整自动安装链路（含从登录界面开始的首次导入、应用/重启）仍需外部验证（见 README 已知限制与 `docs/verification.md`）。
 
 ## 未决/后续

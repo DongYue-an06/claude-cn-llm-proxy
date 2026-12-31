@@ -131,7 +131,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\install
 - 脚本会创建 Python 3.12 `.venv` 并安装固定版本 `litellm[proxy]==1.116.0`（首次可能需要几分钟），然后启动网关、等待 `/health/liveliness` 为 200、注册当前用户登录自启任务 `ClaudeLocalModelGateway`（可用 `-SkipTask`、`-NoStart`、`-SkipVenv` 精确控制），最后做只读基础 probe。
 - 如脚本报告 key 缺失，回到阶段 1 让用户运行 `setup-secrets.ps1`，再重新运行本阶段。
 - **Qwen 特殊要求**：Qwen 路由必须是通用 `anthropic/qwen4-max` / `anthropic/qwen3.8-flash`，并加载 `qwen_compat_hook.proxy_handler_instance`；它只给 `claude-q1/q2`（及 `[1m]`）的 `system` 前置 `x-anthropic-billing-header: cc_entrypoint=cli;`。不要让 Qwen 走 LiteLLM `dashscope/` 路由，也不要用 HTTP 头代替 system 标记，否则服务端 web_search 不生效。详见 `references/providers.md`。
-- 其它厂商接入（GLM、MiniMax 等）不在 v0.1 的自动脚本里；按 `references/providers.md` 的适配清单扩展 `providers.json` 并重新验证，不要直接照搬这三家。
+- 其它厂商接入（GLM、MiniMax 等）不在 v0.2 的自动脚本里；按 `references/providers.md` 的适配清单扩展 `providers.json` 并重新验证，不要直接照搬这三家。
 
 阶段完成判据：`probe_gateway.py --providers <选中的>` 基础探测 `ok=true`（health 200，所有预期 base 与 `[1m]` 路由存在）；否则查看日志并停下。
 

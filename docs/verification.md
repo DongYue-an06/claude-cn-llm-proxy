@@ -1,4 +1,35 @@
-# v0.1 验证记录
+# 验证记录
+
+本文件记录各版本的实测结果与未验证边界；不包含 API Key、用户名或私人会话内容。
+
+## v0.2.0 DSH Bundle 验证（2027-01-01）
+
+### 环境与打包内容
+
+- Windows 11 x64；DSH `0.4.0-rc.2`（`desktop` profile，运行时 Host 版本经 Runtime 查询确认）；本地 Node.js `v26.15.1`、npm `11.21.3`、pnpm `12.31.0`。该 profile 已启用 HMR。
+- npm 包：`dsh-claude-cn-llm-proxy@0.2.0`，Host-only Bundle。`package.json` 声明 `dsh.bundle.patch` 与 `engines.dsh: ^0.4.0-rc.2`；`cordis.patch.yml` 插入 `claude-cn-llm-proxy-skill` 行；`index.js` 仅使用 Node 内置模块，向 `ctx.skills` 注册一个 `bundled` 候选（rank 600，资源基准为安装包根目录），加载时读取随包 `SKILL.md` 并剥离 YAML frontmatter。
+- 包内提供 `locale/en.json`、`locale/zh.json`、原创 `icon.svg`、`docs/plugin-en.md`、`docs/plugin-zh.md`。无 `dependencies`、无生命周期安装脚本。`files` 使用显式白名单。
+- 实际 `npm pack`：45 个文件、包 105,412 字节、解包约 330 KB；tarball 中 `__pycache__`/`.pyc` 条目数为 0，无 `.env`、日志、`export-config.json`、`.git` 或 `.github`。首次实验中 `files` 使用目录条目时 npm 打入了运行 Python 测试生成的 `__pycache__`；已改为显式文件白名单并把“不得包含 Python 缓存”加入回归断言。
+- 本地检查：Python 单元测试 12/12；Node 自检（清单与 patch、Skill 描述与插件常量一致、frontmatter 剥离、资源基准、展示元数据、图标结构、`npm pack` 内容）通过；`tests/run_checks.ps1` 全部通过（含 PowerShell 语法、dry-run 与临时目录沙箱）。
+
+### 在真实 DSH profile 中安装与加载
+
+测试前备份 profile 的 `package.json`、`cordis.patch.yml`、`cordis.yml`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`，并临时将用户级 `%USERPROFILE%\.dsh\skills\claude-cn-llm-proxy\SKILL.md` 移开，避免同名用户级 Skill（rank 400）遮蔽 Bundle（rank 600）。以下安装均通过 DSH 的 `plugin_manager`（`install_bundle` / `remove_bundle`）执行：
+
+1. **本地目录安装**：目标为仓库根目录，结果为 `application: "applied"`、`warnings: []`、`version: "0.2.0"`；profile 依赖记录为指向本地仓库的 `link:` 路径。随后 Skill 目录重新出现 `claude-cn-llm-proxy`，`skill` 工具成功加载，资源基准指向该本地链接目录。卸载返回 `application: "applied"`、`warnings: []`。
+2. **正式包名的预构建 tarball 安装**：同一实际构建的 `.tgz` 经 `install_bundle` 安装，结果为 `application: "applied"`、`warnings: []`，包被复制到 profile 的 `node_modules\dsh-claude-cn-llm-proxy`（真实目录，非符号链接）；`skill` 目录再次出现该技能。由于**同一个 DSH Host 进程**刚刚加载过同名 `link:` 模块，HMR 在本次切换后仍显示旧链接模块的资源基准路径；直接以 Node 加载安装目录中的 `index.js` 验证得到资源基准为 `%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-claude-cn-llm-proxy\`，且文件存在。这是同一进程内同名模块切换的缓存现象，未在“干净 DSH 进程只安装 tarball”下复核。
+3. **独立包名的等价 tarball 对照**：为排除上述缓存影响，将 tarball 中的包名与 patch 行名改为 `dsh-claude-cn-llm-proxy-verify`、版本 `0.2.0-verify.1`（代码、Skill 与资源不变）后重新打包并安装。结果 `application: "applied"`、`warnings: []`；一名独立子代理在其新会话中调用 `skill` 加载 `claude-cn-llm-proxy`，报告资源基准为 `%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-claude-cn-llm-proxy-verify\`，其 `index.js` 存在；随后成功卸载。
+4. **清理**：移除两个测试 Bundle；恢复用户级 `SKILL.md`；profile 依赖恢复为原有三项（`@deepseek-ai/dsh-experimental-plugin-market-bundle`、`@deepseek-ai/dsh-subagent-claude-code`、`dshmarket`），`node_modules` 中无测试 Bundle 目录；删除测试 tarball 与临时打包目录。
+
+### 未验证或未完成
+
+- 插件页/发现页中的标题、描述、详情与图标渲染尚未做截图级验证；文件存在且 Node 检查通过，`plugin_manager` 安装结果无 warnings。
+- 从公共 npm registry 在干净 DSH 进程中安装、`dsh plugin add` 直接安装和插件市场一键安装，需在 npm 发布后继续验证。
+- `awesome-dsh-plugin` 收录：其规则要求仓库声明 `dsh.bundle`、可安装、真实可用、仓库创建满 1 天并添加 `dsh-plugin` topic，然后向 `data/plugins/` 提交 PR。仓库创建于 `2026-12-31T16:10:44Z`，最早满足 1 天条件为 `2027-01-01T16:10:44Z`（Asia/Shanghai 为 2027-01-02 00:10:44）；在编写本记录时尚未提交 PR，因此当前不会出现在 dshmarket / awesome 索引的搜索结果中。上架进展以仓库 PR 与 README 为准。
+
+---
+
+# v0.1.0 验证记录（2026-12-31）
 
 记录日期：2026-12-31（Asia/Shanghai）。本文件只记录可复核的结果与未验证边界；不包含 API Key、用户名或私人会话内容。
 

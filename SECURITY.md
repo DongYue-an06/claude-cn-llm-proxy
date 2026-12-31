@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the current `main` branch (currently v0.1.x) receives security fixes.
+Only the current `main` branch (currently v0.2.x) receives security fixes.
 
 ## Reporting a vulnerability
 
@@ -19,6 +19,7 @@ Please do **not** open a public issue containing API keys, tokens, local configu
 - **Supply chain:** Auto mode downloads a pinned official Claude Desktop MSIX and a pinned third-party Chinese patch archive from official/upstream sources and verifies hashes/signatures before use. Any version override (`-AllowUnverified`, `-AllowArchiveHashMismatch`, user-supplied MSIX/patch) is an explicit risk accepted by the user. This repository does not redistribute Claude Desktop or the localization patch binaries.
 - **Network:** The gateway listens on `127.0.0.1` only. The generated 3P configuration opens WebFetch egress by default for full functionality and disables auto-updates to protect local patches; both are disclosed in the Skill plan. Use `--restrict-egress` to avoid opening wildcard egress.
 - **Third-party localization patch:** This is a community project, not an Anthropic language pack. It modifies app resources and invalidates Authenticode signatures. Review its README and source before installing; run it only if you accept the modification.
+- **DSH Bundle:** The npm package `dsh-claude-cn-llm-proxy` declares no runtime dependencies or lifecycle scripts; its Host entry only reads the packaged `SKILL.md` and registers a skill provider. Installing any DSH plugin executes third-party Host code in-process with the user's permissions. Verify the package name, version, and source; a plugin-market listing is not a security audit.
 - **Dependencies:** LiteLLM is installed into a local `.venv` at a pinned version. Review upgrades; LiteLLM's provider behavior (e.g., metadata stripping) can change between versions and affect features such as Qwen server-side search.
 - **No credentials in reports:** When sharing reports, screenshots, or logs, remove API keys, local usernames/paths, and private conversation content. The report generator redacts the current user profile path, but human review is still required.
 
