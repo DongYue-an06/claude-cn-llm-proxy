@@ -38,8 +38,7 @@
 1. 将本仓库放到用户级 Skill 目录（目录名必须是 `claude-cn-llm-proxy`）：
 
    ```powershell
-   # 发布后会将 <repo-url> 替换为实际仓库地址
-   git clone <repo-url> "$env:USERPROFILE\.dsh\skills\claude-cn-llm-proxy"
+   git clone https://github.com/DongYue-an06/claude-cn-llm-proxy.git "$env:USERPROFILE\.dsh\skills\claude-cn-llm-proxy"
    ```
 
    也可以直接把本目录复制到 `%USERPROFILE%\.dsh\skills\claude-cn-llm-proxy`。DSH 会扫描 `~/.dsh/skills/<名称>/SKILL.md`，新目录通常无需重启即可被发现。若希望只在某个项目生效，可放在 `<project>\.dsh\skills\claude-cn-llm-proxy`。
