@@ -19,4 +19,4 @@
 3. 用 `PR_BODY.md` 作为 PR 正文提交 PR；等待 CI 与维护者审核。
 4. 合并后站点、dshmarket 与索引会自动更新（通常一天内）；之后在 DSH 里通过 dshmarket 或添加索引源 `https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json` 搜索。
 
-注：DSH 自带 Discover 的该社区索引主要覆盖 npm 上已发布的版本；仅 GitHub Release 条目在 dshmarket 中可安装，但在 npm 发布前不保证出现在自带 Discover 的索引结果里。
+注：DSH 自带 Discover 的该社区索引主要覆盖 npm 上已发布的版本；GitHub-only 条目在 dshmarket 的展示与安装依赖其读取 GitHub 清单或 Release 预构建包，本仓库尚未实际被收录，该路径也未验证；npm 发布前不保证出现在自带 Discover 的索引结果里。

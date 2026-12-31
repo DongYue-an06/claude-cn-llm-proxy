@@ -186,6 +186,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\run_checks.ps1
 - 官方 3P 导入已在开发机（Windows 11、Claude Desktop 20.3155.2.0 中文界面、已有 3P 配置）实际完成导入 → 应用更改 → 重启 → 模型/菜单/短消息验证；无既有配置生成的 17 字段 fresh JSON 也已通过应用内导入校验（未在全新环境应用/重启/发消息）。**首次自动安装 Claude Desktop 与汉化、以及从全新机器登录界面开始的完整自动端到端流程，尚未在全新 Windows 虚拟机或另一台干净机器上重复验证**。
 - Bundle 仅在 DSH `0.4.0-rc.2` 上验证；npm 包与 `awesome-dsh-plugin` 的正式收录状态以仓库 Issue/PR 与 README 为准。同一 DSH Host 进程内从本地 `link:` 安装切换到同名 tarball 时，HMR 仍保留旧模块的资源路径；使用不同包名的等价 tarball 对照验证了从 profile 的 `node_modules` 加载。插件页的图标/长描述渲染尚未做截图级验证。
 - npm 发布尚未完成：本机可访问 npm registry，但 npm 网站登录/注册返回 HTTP 403“访问暂时受限”；这属于 npm 网站侧的访问限制，与仓库和 DSH 无关。已提供 GitHub Release 的预构建 `.tgz` 作为当前安装方式；npm 包名 `dsh-claude-cn-llm-proxy@0.2.0` 留待账号可正常登录后发布。
+- 本机把 GitHub Release 的 HTTPS URL 直接作为 DSH 安装目标时，pnpm/Node 报 `UNABLE_TO_VERIFY_LEAF_SIGNATURE`（本机 TLS 证书链验证失败），安装未开始；先下载 Release 的 `.tgz` 再填本地绝对路径安装已实测通过，下载件 SHA-256 与发布资产一致。正常网络上的远端 URL/Git 安装和插件页图标渲染未在本机验证。
 - 仅支持 Windows x64；不处理 macOS/Linux、旧版 EXE 安装的自动迁移、Claude Code 独立安装。
 - 后续厂商（GLM、MiniMax 等）尚无自动化支持；按 `references/providers.md` 第 8 节扩展并重新验收。
 - HTTP 代理/企业 TLS 检查、离线安装、非默认端口等情况未作为 v0.2 默认路径；如环境需要，请在计划阶段说明。

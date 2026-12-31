@@ -20,10 +20,12 @@
 2. **正式包名的预构建 tarball 安装**：同一实际构建的 `.tgz` 经 `install_bundle` 安装，结果为 `application: "applied"`、`warnings: []`，包被复制到 profile 的 `node_modules\dsh-claude-cn-llm-proxy`（真实目录，非符号链接）；`skill` 目录再次出现该技能。由于**同一个 DSH Host 进程**刚刚加载过同名 `link:` 模块，HMR 在本次切换后仍显示旧链接模块的资源基准路径；直接以 Node 加载安装目录中的 `index.js` 验证得到资源基准为 `%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-claude-cn-llm-proxy\`，且文件存在。这是同一进程内同名模块切换的缓存现象，未在“干净 DSH 进程只安装 tarball”下复核。
 3. **独立包名的等价 tarball 对照**：为排除上述缓存影响，将 tarball 中的包名与 patch 行名改为 `dsh-claude-cn-llm-proxy-verify`、版本 `0.2.0-verify.1`（代码、Skill 与资源不变）后重新打包并安装。结果 `application: "applied"`、`warnings: []`；一名独立子代理在其新会话中调用 `skill` 加载 `claude-cn-llm-proxy`，报告资源基准为 `%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-claude-cn-llm-proxy-verify\`，其 `index.js` 存在；随后成功卸载。
 4. **清理**：移除两个测试 Bundle；恢复用户级 `SKILL.md`；profile 依赖恢复为原有三项（`@deepseek-ai/dsh-experimental-plugin-market-bundle`、`@deepseek-ai/dsh-subagent-claude-code`、`dshmarket`），`node_modules` 中无测试 Bundle 目录；删除测试 tarball 与临时打包目录。
+5. **v0.2.0 发布资产安装复核**：从 GitHub Release 下载 `dsh-claude-cn-llm-proxy-0.2.0.tgz`（SHA-256 `6791e5e79e24addbe43a00cc4465eae41bd8b0f1f6e922578fd5f83b897a6038`，与本地构建一致），在临时移开用户级 Skill 后，用 `plugin_manager.install_bundle` 以本地绝对路径安装该下载件：`application: "applied"`、`warnings: []`、`version: "0.2.0"`；随后卸载（`application: "applied"`、`warnings: []`），恢复用户级 `SKILL.md` 和 profile 文件。将同一个 GitHub Release URL 直接作为 `install_bundle` 目标时，本机 pnpm/Node 报 `UNABLE_TO_VERIFY_LEAF_SIGNATURE`，安装未开始（`changed: false`，profile 未改动）；这是本机 TLS 证书链验证问题，因此当前说明让用户先下载再填本地路径。正常网络上的远端 URL/Git 安装未在本机验证。
 
 ### 未验证或未完成
 
 - 插件页/发现页中的标题、描述、详情与图标渲染尚未做截图级验证；文件存在且 Node 检查通过，`plugin_manager` 安装结果无 warnings。
+- 本机直接把 GitHub Release HTTPS URL 填为 DSH 安装目标会因 TLS 证书链校验失败；远端 URL/Git 安装与插件页 UI 渲染未验证。下载后的 Release `.tgz` 以本地路径安装已复核。
 - npm 发布尚未完成：本机 `npm ping` 可达 registry，但 `https://www.npmjs.com/login` 在本网络返回 HTTP 403，浏览器注册/登录页面显示“访问暂时受限”；这发生在 npm 网站侧，不是仓库或 DSH 配置问题。已先提供 GitHub Release 的预构建 `.tgz` 作为手动安装包；从 npm registry 安装、在干净 DSH 进程中验证以及插件市场一键安装需在 npm 恢复访问并发布后继续。
 - `awesome-dsh-plugin` 收录：其规则要求仓库声明 `dsh.bundle`、可安装、真实可用、仓库创建满 1 天并添加 `dsh-plugin` topic，然后向 `data/plugins/` 提交 PR。仓库创建于 `2026-12-31T16:10:44Z`，最早满足 1 天条件为 `2027-01-01T16:10:44Z`（Asia/Shanghai 为 2027-01-02 00:10:44）；`dsh-plugin` topic 与条目文件已准备，但当前尚未提交 PR，因此不会出现在 dshmarket / awesome 索引的搜索结果中。上架进展以仓库 PR 与 README 为准。
 
