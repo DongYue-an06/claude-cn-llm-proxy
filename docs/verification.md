@@ -10,7 +10,7 @@
 - npm 包：`dsh-claude-cn-llm-proxy@0.2.0`，Host-only Bundle。`package.json` 声明 `dsh.bundle.patch` 与 `engines.dsh: ^0.4.0-rc.2`；`cordis.patch.yml` 插入 `claude-cn-llm-proxy-skill` 行；`index.js` 仅使用 Node 内置模块，向 `ctx.skills` 注册一个 `bundled` 候选（rank 600，资源基准为安装包根目录），加载时读取随包 `SKILL.md` 并剥离 YAML frontmatter。
 - 包内提供 `locale/en.json`、`locale/zh.json`、原创 `icon.svg`、`docs/plugin-en.md`、`docs/plugin-zh.md`。无 `dependencies`、无生命周期安装脚本。`files` 使用显式白名单。
 - 实际 `npm pack`：45 个文件、包 105,412 字节、解包约 330 KB；tarball 中 `__pycache__`/`.pyc` 条目数为 0，无 `.env`、日志、`export-config.json`、`.git` 或 `.github`。首次实验中 `files` 使用目录条目时 npm 打入了运行 Python 测试生成的 `__pycache__`；已改为显式文件白名单并把“不得包含 Python 缓存”加入回归断言。
-- 本地检查：Python 单元测试 12/12；Node 自检（清单与 patch、Skill 描述与插件常量一致、frontmatter 剥离、资源基准、展示元数据、图标结构、`npm pack` 内容）通过；`tests/run_checks.ps1` 全部通过（含 PowerShell 语法、dry-run 与临时目录沙箱）。
+- 本地检查：Python 单元测试 12/12；Node 自检（清单与 patch、Skill 描述与插件常量一致、frontmatter 剥离、资源基准、展示元数据、图标结构、`npm pack` 内容）通过；`tests/run_checks.ps1` 全部通过（含 PowerShell 语法、dry-run 与临时目录沙箱）。GitHub Actions `windows-checks`（Windows + Python 3.12 + Node 22）在 commit `9ed8f9d` 上通过：https://github.com/DongYue-an06/claude-cn-llm-proxy/actions/runs/53001641695 。
 
 ### 在真实 DSH profile 中安装与加载
 
@@ -24,8 +24,8 @@
 ### 未验证或未完成
 
 - 插件页/发现页中的标题、描述、详情与图标渲染尚未做截图级验证；文件存在且 Node 检查通过，`plugin_manager` 安装结果无 warnings。
-- 从公共 npm registry 在干净 DSH 进程中安装、`dsh plugin add` 直接安装和插件市场一键安装，需在 npm 发布后继续验证。
-- `awesome-dsh-plugin` 收录：其规则要求仓库声明 `dsh.bundle`、可安装、真实可用、仓库创建满 1 天并添加 `dsh-plugin` topic，然后向 `data/plugins/` 提交 PR。仓库创建于 `2026-12-31T16:10:44Z`，最早满足 1 天条件为 `2027-01-01T16:10:44Z`（Asia/Shanghai 为 2027-01-02 00:10:44）；在编写本记录时尚未提交 PR，因此当前不会出现在 dshmarket / awesome 索引的搜索结果中。上架进展以仓库 PR 与 README 为准。
+- npm 发布尚未完成：本机 `npm ping` 可达 registry，但 `https://www.npmjs.com/login` 在本网络返回 HTTP 403，浏览器注册/登录页面显示“访问暂时受限”；这发生在 npm 网站侧，不是仓库或 DSH 配置问题。已先提供 GitHub Release 的预构建 `.tgz` 作为手动安装包；从 npm registry 安装、在干净 DSH 进程中验证以及插件市场一键安装需在 npm 恢复访问并发布后继续。
+- `awesome-dsh-plugin` 收录：其规则要求仓库声明 `dsh.bundle`、可安装、真实可用、仓库创建满 1 天并添加 `dsh-plugin` topic，然后向 `data/plugins/` 提交 PR。仓库创建于 `2026-12-31T16:10:44Z`，最早满足 1 天条件为 `2027-01-01T16:10:44Z`（Asia/Shanghai 为 2027-01-02 00:10:44）；`dsh-plugin` topic 与条目文件已准备，但当前尚未提交 PR，因此不会出现在 dshmarket / awesome 索引的搜索结果中。上架进展以仓库 PR 与 README 为准。
 
 ---
 

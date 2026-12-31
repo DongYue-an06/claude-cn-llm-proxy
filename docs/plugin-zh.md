@@ -15,7 +15,7 @@
 
 ## 安装
 
-1. 在 DSH 打开 **插件**，从 npm 安装 `dsh-claude-cn-llm-proxy`，或通过 **添加插件** 安装本地包目录 / 预构建包。
+1. 在 DSH 打开 **插件** → **添加插件**，填写已克隆仓库的绝对本地路径，或 v0.2.0 GitHub Release 中预构建的 `dsh-claude-cn-llm-proxy-0.2.0.tgz` 本地绝对路径。npm 包发布后，直接填写包名 `dsh-claude-cn-llm-proxy` 即可。
 2. 保持插件行 `claude-cn-llm-proxy-skill` 启用；通常不需要重启。
 3. 两种安装方式只选一种。若你此前已手工安装到 `%USERPROFILE%\.dsh\skills\claude-cn-llm-proxy`，用户级目录中的同名 Skill 会优先于 Bundle 内的副本；请把它删除或移出 skills 目录，再依赖插件提供的版本。
 

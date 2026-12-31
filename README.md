@@ -28,7 +28,7 @@
 | 触发 | 自然语言口令（“帮我安装 Claude/克劳德桌面版然后接入 xxx”）或 `/claude-cn-llm-proxy` |
 | Claude 安装方式 | 自动（推荐）/ 手动；只作用于 Claude Desktop 与汉化补丁的下载安装 |
 | 验收 | 混合模式：预检、网关探测、每模型极短真实调用、界面冒烟；可选深度验收 |
-| 插件市场 | 公开 npm 包名为 `dsh-claude-cn-llm-proxy`；`awesome-dsh-plugin` 收录条目已准备，但仓库创建未满 1 天，尚未提交 PR，因此当前还不会出现在社区插件市场搜索结果里 |
+| npm 与插件市场 | npm 包尚未发布（npm registry 可达，但 npm 网站登录/注册在当前网络返回 HTTP 403“访问暂时受限”）；已提供 [v0.2.0 Release](https://github.com/DongYue-an06/claude-cn-llm-proxy/releases/tag/v0.2.0) 的预构建 `.tgz` 直接安装。`awesome-dsh-plugin` 收录条目已准备，待仓库创建满 1 天后提交 PR；当前不会出现在市场搜索结果中 |
 | 其它宿主 | 豆包、WorkBuddy 计划后续适配；Claude Code 暂不做 |
 | 其它厂商 | GLM、MiniMax 等后续通过适配模板扩展 |
 
@@ -36,13 +36,18 @@
 
 ### 方式 A：作为 DSH 插件安装（v0.2.0+）
 
-1. 在 DSH 打开 **插件** 页面，安装 Bundle `dsh-claude-cn-llm-proxy`（npm 包）。也可以使用“添加插件”选择本仓库目录或预构建 `.tgz` 包。
-2. 保持插件行 `claude-cn-llm-proxy-skill` 启用。安装成功后通常无需重启；Skill 会出现在可用技能目录中。
-3. 新开一个会话，输入 `/claude-cn-llm-proxy` 或自然语言口令。
+**当前可直接安装的方式**（npm 尚未发布）：
+
+1. 下载 [v0.2.0 Release](https://github.com/DongYue-an06/claude-cn-llm-proxy/releases/tag/v0.2.0) 的预构建包 `dsh-claude-cn-llm-proxy-0.2.0.tgz`。
+2. 在 DSH 打开 **插件** → **添加插件**（Add plugin），粘贴该 `.tgz` 的本地绝对路径；或者把本仓库克隆到本地后，填写仓库目录的绝对路径。DSH 的安装对话框也接受 Git 地址，但本仓库的 Git 安装路径未单独实测。
+3. 保持插件行 `claude-cn-llm-proxy-skill` 启用。安装成功后通常无需重启；Skill 会出现在可用技能目录中。
+4. 新开一个会话，输入 `/claude-cn-llm-proxy` 或自然语言口令。
+
+等 npm 包发布后，可直接在“添加插件”中填写包名 `dsh-claude-cn-llm-proxy`；如果由社区市场收录，也可以在 DSH 装了该索引/市场后搜索。当前 npm 账号登录被 npm 网站临时限制，尚未发布，详见上方“当前状态”。
 
 插件包内只包含一个只读 Skill 提供器：它读取随包的 `SKILL.md`，向 DSH 的 `ctx.skills` 注册 `claude-cn-llm-proxy`（`bundled`、rank 600）。加载 Bundle 本身不会运行安装脚本、联网或读取任何密钥。
 
-> 如果社区插件市场尚未显示：本仓库创建满 1 天后会向 `awesome-dsh-plugin` 提交收录 PR；收录后 dshmarket 与 `awesome-dsh-plugin` 索引通常一天内更新。在此之前，可直接安装 npm 包或本地包目录。
+> 如果社区插件市场尚未显示：本仓库创建满 1 天后会向 `awesome-dsh-plugin` 提交收录 PR；收录后 dshmarket 与 `awesome-dsh-plugin` 索引通常一天内更新。在此之前，可使用上面的 Release `.tgz` 或本地包目录安装。
 
 ### 方式 B：作为用户级 Skill 安装（仍支持）
 
@@ -172,7 +177,7 @@ node tests\test_bundle.mjs
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\run_checks.ps1
 ```
 
-本仓库的 Python 测试覆盖：厂商清单、Qwen 钩子幂等注入、网关配置生成与厂商保留、3P 导入配置与脱敏、用户/机器设置合并、备份恢复、证据解析、报告生成、模拟网关探测、预检不泄露 Key。Node 测试覆盖 Bundle 清单与 patch、Skill 与插件描述一致性、frontmatter 剥离、资源基准、双语展示元数据、图标结构，以及 `npm pack` 内容白名单。PowerShell 检查不安装/不修改本机 Claude 与网关。CI 在 Windows + Python 3.12 + Node 22 上运行同一套检查。
+本仓库的 Python 测试覆盖：厂商清单、Qwen 钩子幂等注入、网关配置生成与厂商保留、3P 导入配置与脱敏、用户/机器设置合并、备份恢复、证据解析、报告生成、模拟网关探测、预检不泄露 Key。Node 测试覆盖 Bundle 清单与 patch、Skill 与插件描述一致性、frontmatter 剥离、资源基准、双语展示元数据、图标结构，以及 `npm pack` 内容白名单。PowerShell 检查不安装/不修改本机 Claude 与网关。GitHub Actions 的 windows-checks（Windows + Python 3.12 + Node 22）已通过：[运行 53001641695](https://github.com/DongYue-an06/claude-cn-llm-proxy/actions/runs/53001641695)。
 
 开发机上的实际验证记录见 [`docs/verification.md`](docs/verification.md)（v0.1 导入/应用/重启/短消息；v0.2 Bundle 安装/卸载/加载、npm 打包与验证边界）。
 
@@ -180,6 +185,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\run_checks.ps1
 
 - 官方 3P 导入已在开发机（Windows 11、Claude Desktop 20.3155.2.0 中文界面、已有 3P 配置）实际完成导入 → 应用更改 → 重启 → 模型/菜单/短消息验证；无既有配置生成的 17 字段 fresh JSON 也已通过应用内导入校验（未在全新环境应用/重启/发消息）。**首次自动安装 Claude Desktop 与汉化、以及从全新机器登录界面开始的完整自动端到端流程，尚未在全新 Windows 虚拟机或另一台干净机器上重复验证**。
 - Bundle 仅在 DSH `0.4.0-rc.2` 上验证；npm 包与 `awesome-dsh-plugin` 的正式收录状态以仓库 Issue/PR 与 README 为准。同一 DSH Host 进程内从本地 `link:` 安装切换到同名 tarball 时，HMR 仍保留旧模块的资源路径；使用不同包名的等价 tarball 对照验证了从 profile 的 `node_modules` 加载。插件页的图标/长描述渲染尚未做截图级验证。
+- npm 发布尚未完成：本机可访问 npm registry，但 npm 网站登录/注册返回 HTTP 403“访问暂时受限”；这属于 npm 网站侧的访问限制，与仓库和 DSH 无关。已提供 GitHub Release 的预构建 `.tgz` 作为当前安装方式；npm 包名 `dsh-claude-cn-llm-proxy@0.2.0` 留待账号可正常登录后发布。
 - 仅支持 Windows x64；不处理 macOS/Linux、旧版 EXE 安装的自动迁移、Claude Code 独立安装。
 - 后续厂商（GLM、MiniMax 等）尚无自动化支持；按 `references/providers.md` 第 8 节扩展并重新验收。
 - HTTP 代理/企业 TLS 检查、离线安装、非默认端口等情况未作为 v0.2 默认路径；如环境需要，请在计划阶段说明。
