@@ -15,7 +15,7 @@ On Windows, the skill guides an agent through installing and localizing Claude D
 
 ## Install
 
-1. Open **Plugins** in DSH → **Add plugin**. Enter the absolute local path of the cloned repository or of the prebuilt `dsh-claude-cn-llm-proxy-0.2.0.tgz` from the v0.2.0 GitHub Release. Once the npm package is published, `dsh-claude-cn-llm-proxy` is the simplest target to enter there.
+1. Open **Plugins** in DSH → **Add plugin** and enter `dsh-claude-cn-llm-proxy@0.2.0` (npm). As alternatives, enter the absolute local path of the cloned repository or of the prebuilt `dsh-claude-cn-llm-proxy-0.2.0.tgz` from the v0.2.0 GitHub Release.
 2. Keep the bundle row `claude-cn-llm-proxy-skill` enabled. A restart is normally unnecessary.
 3. Use one installation method. If you already installed this Skill manually under `%USERPROFILE%\.dsh\skills\claude-cn-llm-proxy`, that user-level copy takes precedence over the bundled copy. Remove it or move it outside the skills directory before relying on this bundle.
 

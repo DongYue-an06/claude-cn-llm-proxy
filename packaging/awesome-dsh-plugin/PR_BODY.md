@@ -12,7 +12,7 @@ Adds `DongYue-an06/claude-cn-llm-proxy`: a Windows-focused skill bundle that gui
 
 ## Notes
 
-- npm publication is pending because npm's website registration/login was temporarily unavailable from the author's network. This entry uses the GitHub Release tarball as the prebuilt package for now; the same bundle can be mapped to npm later.
+- The npm package `dsh-claude-cn-llm-proxy@0.2.0` is published on the public npm registry. The v0.2.0 GitHub Release also provides the same bundle as a prebuilt tarball.
 - The skill is Windows-only and drives explicit, staged local setup with user confirmation, UAC for Claude Desktop/localization, and local API keys; no API keys or vendor binaries are included in the npm package or repository.
 
 Thanks for maintaining the list!

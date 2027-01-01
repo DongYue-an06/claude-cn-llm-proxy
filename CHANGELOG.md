@@ -18,7 +18,7 @@
 ### Known limitations
 
 - 仅在 DSH `0.4.0-rc.2` 上验证；`engines.dsh` 声明为 `^0.4.0-rc.2`。
-- 本地目录安装与 tarball 安装已验证（`application: applied`、无 warnings）；在同一 DSH Host 进程从 `link:` 换成同名 tarball 时，HMR 仍显示旧 link 模块的资源路径，已用独立包名的等价 tarball 验证从 `node_modules` 加载；正式从 registry 安装后的 DSH 界面显示与干净进程加载待 npm 发布后复核。
+- 本地目录安装与 tarball 安装已验证（`application: applied`、无 warnings）；在同一 DSH Host 进程从 `link:` 换成同名 tarball 时，HMR 仍显示旧 link 模块的资源路径，已用独立包名的等价 tarball 验证从 `node_modules` 加载；npm 包 `dsh-claude-cn-llm-proxy@0.2.0` 已发布，插件页的实际图标/长描述渲染与干净进程的 registry 安装验证范围见 `docs/verification.md`。
 - 仓库刚创建，`awesome-dsh-plugin` 要求仓库创建满 1 天；上架状态与剩余步骤见 README 和 `docs/verification.md`。
 
 ## v0.1.0 - 2026-12-31
