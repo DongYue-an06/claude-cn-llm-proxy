@@ -28,7 +28,7 @@
 | 触发 | 自然语言口令（“帮我安装 Claude/克劳德桌面版然后接入 xxx”）或 `/claude-cn-llm-proxy` |
 | Claude 安装方式 | 自动（推荐）/ 手动；只作用于 Claude Desktop 与汉化补丁的下载安装 |
 | 验收 | 混合模式：预检、网关探测、每模型极短真实调用、界面冒烟；可选深度验收 |
-| npm 与插件市场 | npm 包 `dsh-claude-cn-llm-proxy@0.2.0` 已发布到公共 npm；同时提供 [v0.2.0 Release](https://github.com/DongYue-an06/claude-cn-llm-proxy/releases/tag/v0.2.0) 的预构建 `.tgz`。已提交 awesome-dsh-plugin 收录 PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692)：基础 `PR check` 已通过，`Submission gate` 提交时仅因仓库创建未满 1 天失败，上游说明会自动重跑（无需重提）；通过审核并合并前不会出现在市场搜索结果中 |
+| npm 与插件市场 | npm 包 `dsh-claude-cn-llm-proxy@0.2.0` 已发布到公共 npm；同时提供 [v0.2.0 Release](https://github.com/DongYue-an06/claude-cn-llm-proxy/releases/tag/v0.2.0) 的预构建 `.tgz`。已提交 awesome-dsh-plugin 收录 PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692)：`PR check` 与 `Submission gate` 均已通过，PR 可合并，正在等待维护者审核；合并前不会出现在市场搜索结果中 |
 | 其它宿主 | 豆包、WorkBuddy 计划后续适配；Claude Code 暂不做 |
 | 其它厂商 | GLM、MiniMax 等后续通过适配模板扩展 |
 
@@ -43,7 +43,7 @@
 
 插件包内只包含一个只读 Skill 提供器：它读取随包的 `SKILL.md`，向 DSH 的 `ctx.skills` 注册 `claude-cn-llm-proxy`（`bundled`、rank 600）。加载 Bundle 本身不会运行安装脚本、联网或读取任何密钥。
 
-> 如果社区插件市场尚未显示：已提交 `awesome-dsh-plugin` 收录 PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692)。上游 `Submission gate` 在提交时仅因仓库创建未满 1 天未通过，说明会自动重跑；合并并收录前不会显示，收录后 dshmarket 与 `awesome-dsh-plugin` 索引通常一天内更新。在此期间可直接从 npm 包名安装。
+> 如果社区插件市场尚未显示：已提交 `awesome-dsh-plugin` 收录 PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692)，`PR check` 与 `Submission gate` 均已通过，正在等待维护者审核/合并；合并并收录前不会显示，收录后 dshmarket 与 `awesome-dsh-plugin` 索引通常一天内更新。在此期间可直接从 npm 包名安装。
 
 ### 方式 B：作为用户级 Skill 安装（仍支持）
 
@@ -180,7 +180,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\run_checks.ps1
 已知限制（v0.2）：
 
 - 官方 3P 导入已在开发机（Windows 11、Claude Desktop 20.3155.2.0 中文界面、已有 3P 配置）实际完成导入 → 应用更改 → 重启 → 模型/菜单/短消息验证；无既有配置生成的 17 字段 fresh JSON 也已通过应用内导入校验（未在全新环境应用/重启/发消息）。**首次自动安装 Claude Desktop 与汉化、以及从全新机器登录界面开始的完整自动端到端流程，尚未在全新 Windows 虚拟机或另一台干净机器上重复验证**。
-- Bundle 在 DSH `0.4.0-rc.2` 上验证：本地目录、tarball、Release 下载件与 npm registry 安装均返回 `application: applied` 且无 warnings；从 npm registry 安装 `dsh-claude-cn-llm-proxy@0.2.0` 后，独立新会话加载的 Skill 资源基准位于 profile 的 `node_modules`。插件页图标/长描述的实际渲染尚未做截图级验证。`awesome-dsh-plugin` 收录 PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692) 已提交但尚未合并，最终收录由维护者审核决定。
+- Bundle 在 DSH `0.4.0-rc.2` 上验证：本地目录、tarball、Release 下载件与 npm registry 安装均返回 `application: applied` 且无 warnings；从 npm registry 安装 `dsh-claude-cn-llm-proxy@0.2.0` 后，独立新会话加载的 Skill 资源基准位于 profile 的 `node_modules`。插件页图标/长描述的实际渲染尚未做截图级验证。`awesome-dsh-plugin` 收录 PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692) 已提交，两项检查均已通过，尚未合并，最终收录由维护者审核决定。
 - npm 包 `dsh-claude-cn-llm-proxy@0.2.0` 已发布。发布前本机 npm 网站登录/注册曾返回 HTTP 403，账号恢复访问后由维护者完成发布；发布记录与验证边界见 `docs/verification.md`。
 - 本机把 GitHub Release 的 HTTPS URL 直接作为 DSH 安装目标时，pnpm/Node 报 `UNABLE_TO_VERIFY_LEAF_SIGNATURE`（本机 TLS 证书链验证失败），安装未开始；先下载 Release 的 `.tgz` 再填本地绝对路径安装已实测通过，下载件 SHA-256 与发布资产一致。正常网络上的远端 URL/Git 安装和插件页图标渲染未在本机验证。
 - 仅支持 Windows x64；不处理 macOS/Linux、旧版 EXE 安装的自动迁移、Claude Code 独立安装。

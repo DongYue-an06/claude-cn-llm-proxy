@@ -28,7 +28,7 @@
 - 插件页/发现页中的标题、描述、详情与图标渲染尚未做截图级验证；文件存在且 Node 检查通过，`plugin_manager` 安装结果无 warnings。
 - 本机直接把 GitHub Release HTTPS URL 填为 DSH 安装目标会因 TLS 证书链校验失败；远端 URL/Git 安装与插件页 UI 渲染未验证。下载后的 Release `.tgz` 以本地路径安装已复核。
 - npm 发布与 registry 安装已完成并验证（见上面步骤 6）。发布前 npm 网站登录/注册曾返回 HTTP 403，用户完成注册、双因素认证并恢复访问后由维护者登录 CLI 发布；registry 的 `latest` 已为 `0.2.0`。DSH 插件市场中实际被收录后的一键安装与插件页 UI 渲染仍待验证。
-- `awesome-dsh-plugin` 收录：PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692) 已于 2027-01-01 00:59（Asia/Shanghai）提交，来自 fork 分支 `DongYue-an06:add/dongyue-an06-claude-cn-llm-proxy`（commit `7e23f681`），仅新增 `data/plugins/DongYue-an06__claude-cn-llm-proxy.yml`。基础 `PR check` 通过（2m14s）；`Submission gate` 检查出条目仓库“0.0 days old (needs 1)”，这是当时唯一的失败项，上游说明会自动重跑且无需重提或 push（`regate.yml` 周期性重跑年龄失败项）。尚未通过 gate 或合并，因此当前不会出现在 dshmarket / awesome 索引的搜索结果中；最终收录由维护者审核决定。
+- `awesome-dsh-plugin` 收录：PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692) 已于 2027-01-01 00:59（Asia/Shanghai）提交，来自 fork 分支 `DongYue-an06:add/dongyue-an06-claude-cn-llm-proxy`。首次检查中 `PR check` 通过（2m14s），`Submission gate` 仅因仓库“0.0 days old (needs 1)”失败。仓库于 2027-01-02 00:10:44 满 1 天；02:24 运行的 `regate` 成功结束，但日志显示它只处理了 `20 blocked, 11 to re-validate, 94 stale-pass candidates` 中最早的一批（`re-queued 1 pull request(s)`），我们的 PR 因队列未能被自动重跑。随后我们在 npm 已发布的背景下把条目中不再需要的可选 `tarball` 字段移除并推送到 fork 分支（commit `b360a45f`，这是有实际内容的更新，不是空提交或强推），重新触发检查：`PR check` 通过（3m30s，run 53184838983），新的 `Submission gate` 通过（run 53185282824 / check run 164698764699）。截至记录时 PR 仍为 `OPEN`、可合并、无维护者评论；合并前不会出现在 dshmarket / awesome 索引，最终收录由维护者审核决定。
 
 ---
 
