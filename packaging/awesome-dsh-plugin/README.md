@@ -11,7 +11,7 @@
 - 仓库创建时间：`2026-12-31T16:10:44Z`；最早满足“满 1 天”条件：`2027-01-01T16:10:44Z`（Asia/Shanghai 为 `2027-01-02 00:10:44`）。
 - **已提交 PR**：[awesome-dsh-plugin#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692)，来自 fork 分支 `DongYue-an06:add/dongyue-an06-claude-cn-llm-proxy`（commit `7e23f681`，只新增上述 YAML）。基础 `PR check` 通过；`Submission gate` 当时仅因仓库未满 1 天失败，上游说明会自动重跑，无需重提或 push。尚未合并，最终收录由维护者审核决定。
 - Fork 与分支：`DongYue-an06/awesome-dsh-plugin` 的 `add/dongyue-an06-claude-cn-llm-proxy` 已推送。
-- npm 包 `dsh-claude-cn-llm-proxy@0.2.0` 已发布；条目同时提供 v0.2.0 GitHub Release 的预构建 tarball 作为备用安装源。
+- npm 包 `dsh-claude-cn-llm-proxy@0.2.0` 已发布，并在 DSH `0.4.0-rc.2` 中验证了从 registry 安装与 Skill 加载；条目同时提供 v0.2.0 GitHub Release 的预构建 tarball 作为备用安装源。
 
 ## 提交与跟进步骤
 
