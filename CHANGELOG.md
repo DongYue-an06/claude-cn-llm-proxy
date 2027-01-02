@@ -7,6 +7,7 @@
 - **DSH Bundle 插件包**：新增 `package.json`、`cordis.patch.yml`、零运行时依赖的 ESM Host 插件 `index.js`、双语 `locale/`、原创 `icon.svg` 与两份插件说明文档。插件只读取随包 `SKILL.md`，并向 DSH 注册 `claude-cn-llm-proxy` Skill（`bundled`、rank 600、资源基准为安装包根目录）。
 - Bundle 自检（`tests/test_bundle.mjs`）：校验清单与 patch、Skill 与插件描述一致性、frontmatter 剥离、资源基准、双语展示元数据、图标结构，以及 `npm pack` 的内容白名单（不含 Python 缓存、本地密钥或运行产物）。
 - 发布流程支持：npm 包 `dsh-claude-cn-llm-proxy`、GitHub topic `dsh-plugin`、`awesome-dsh-plugin` 收录条目与双语插件介绍；npm 包采用显式文件清单，无安装脚本、无依赖。
+- 上架完成：`awesome-dsh-plugin` PR `#28692` 于 2027-01-02 合并，条目已进入 `dsh-plugin-catalog@2027.102.45115`。
 - `docs/plugin-en.md`、`docs/plugin-zh.md` 与 `docs/verification.md` 的 Bundle 验证记录。
 
 ### Changed
