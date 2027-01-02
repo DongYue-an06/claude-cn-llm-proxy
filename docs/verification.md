@@ -30,6 +30,12 @@
 - npm 发布与 registry 安装已完成并验证（见上面步骤 6）。发布前 npm 网站登录/注册曾返回 HTTP 403，用户完成注册、双因素认证并恢复访问后由维护者登录 CLI 发布；registry 的 `latest` 已为 `0.2.0`。DSH 插件市场中实际被收录后的一键安装与插件页 UI 渲染仍待验证。
 - `awesome-dsh-plugin` 收录：PR [#28692](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28692) 于 2027-01-01 00:59（Asia/Shanghai）提交，来自 fork 分支 `DongYue-an06:add/dongyue-an06-claude-cn-llm-proxy`。首次检查中 `PR check` 通过（2m14s），`Submission gate` 仅因仓库“0.0 days old (needs 1)”失败。仓库于 2027-01-02 00:10:44 满 1 天；02:24 运行的 `regate` 成功结束，但日志显示它只处理了 `20 blocked, 11 to re-validate, 94 stale-pass candidates` 中最早的一批（`re-queued 1 pull request(s)`），我们的 PR 因队列未能被自动重跑。随后在 npm 已发布的背景下把条目中不再需要的可选 `tarball` 字段移除并推送到 fork 分支（commit `b360a45f`，有实际内容的更新，不是空提交或强推），重新触发检查：`PR check` 通过（3m30s，run 53184838983），新的 `Submission gate` 通过（run 53185282824 / check run 164698764699）。**2027-01-02 03:41:30（Asia/Shanghai）由维护者 fkysly 合并**，合并提交 `e0c6fab4ce1e19912008725f6e67a2d770728735`；上游 `data/plugins/DongYue-an06__claude-cn-llm-proxy.yml` 已存在（blob `b20009dd`）。npm 上的目录包 `dsh-plugin-catalog@2027.102.45115`（2027-01-02 14:58 +08 发布）已包含本插件：`name=dsh-claude-cn-llm-proxy`、版本 `0.2.0`、`engines.dsh=^0.4.0-rc.2`、市场页 `https://awesome-dsh-plugin.com/p/DongYue-an06/claude-cn-llm-proxy/`。因此已进入社区插件目录/索引；dshmarket 读取该目录，若本地尚未显示可刷新市场或稍等其缓存更新。dshmarket 界面中的本插件搜索结果未做截图级验证。
 
+### 插件市场简介更新（2027-01-02）
+
+- 用户提供新版简介并要求替换 `awesome-dsh-plugin` 收录条目的简介。上游规则：`description.en`/`zh` 必须为单行，`description.en` 必填；awesome-dsh-plugin 站点生成的 `plugins.json`（dshmarket 使用）保留完整简介，而 npm 上的 `dsh-plugin-catalog`（DSH 自带 Discover 使用）会将每种语言的简介截断到 160 字符并追加 `…`。
+- 用户删减版两行合并成单行后为 167 字符；最终稿仅去掉 8 个中英文之间的可选空格（不删词）并补句末标点，因此中英文稿均为 160 字符（含句末标点），不会触发 160 字索引截断。中文保留了用户原文表述（包括“A畜”等）。
+- 已提交简介更新 PR [#29089](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/29089)（2027-01-02 18:27 +08；fork 分支 `DongYue-an06:update/description-dongyue-an06-claude-cn-llm-proxy`，commit `c2901fdb`），仅修改 `data/plugins/DongYue-an06__claude-cn-llm-proxy.yml` 的 `description`。`PR check` 通过（3m14s，run 53284624147 / job 165015018604），`Submission gate` 通过（run 53284970441 / check run 165016737072）；截至 2027-01-02 18:33 +08 尚未合并，等待维护者审核。未改动 npm 包版本（仍为 `0.2.0`）或安装源。
+
 ---
 
 # v0.1.0 验证记录（2026-12-31）
